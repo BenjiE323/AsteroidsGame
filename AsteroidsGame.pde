@@ -187,7 +187,7 @@ bob.move();
   rect(550, 30, 390, 30);
   fill(0);
   textSize(20);
-  text("Your Score   = ", 680, 52);
+  text("Your Score = ", 680, 52);
   text(Score, 805, 52);
   
 }
