@@ -29,6 +29,9 @@ public void setYposition(double b) {
 
 public double getXposition() { return myCenterX; }
 public double getYposition() { return myCenterY; }
+public double getXspeed() { return myXspeed; }
+public double getYspeed() { return myYspeed; }
+public double getDirection() { return myPointDirection; }
 
 public void keyPressed() {
   if ( key == 'h' ) {
