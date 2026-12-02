@@ -8,6 +8,7 @@ ArrayList <Asteroid3> ben = new ArrayList <Asteroid3>();
 ArrayList <Asteroid4> body = new ArrayList <Asteroid4>();
 ArrayList <AsteroidB> robin = new ArrayList <AsteroidB>();
 ArrayList <AsteroidGold> goldy = new ArrayList <AsteroidGold>();
+ArrayList <Bullet> shots = new ArrayList <Bullet>();
 
 public void setup() 
 {
@@ -15,19 +16,19 @@ public void setup()
   for ( int i=0; i < night.length; i ++ ) {
     night[i] = new Star();
   }
- for ( int a = 0; a < 3; a++ ) {
+ for ( int a = 0; a < 1; a++ ) {
     jim.add(new Asteroid());
 }
  for ( int a = 0; a < 2; a ++ ) {
    goldy.add(new AsteroidGold());
  }
- for ( int i =0; i < 3; i ++ ) {
+ for ( int i =0; i < 1; i ++ ) {
    keith.add(new AsteroidA());
  }
-  for ( int i = 0; i < 5; i ++) {
+  for ( int i =0; i < 1; i ++) {
     ben.add(new Asteroid3());
   }
-  for ( int i =0; i < 5; i ++) {
+  for ( int i =0; i < 1; i ++) {
     body.add(new Asteroid4());
   }
   for ( int i =0; i < 5; i ++ ) {
@@ -50,8 +51,19 @@ public void draw()
     goldy.add(new AsteroidGold());
     i--;
     Score += 30;
-  }  
+    continue;
+    
  }
+ 
+ for ( int s = 0; s < shots.size(); s ++ ) {
+   if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)goldy.get(i).getXposition(), (float)goldy.get(i).getYposition()) < 30) {
+     shots.remove(s);
+     goldy.set(i, new AsteroidGold());
+     Score += 100;
+     break;
+   }
+ }
+ }//end goldy def
  
 for ( int a = 0; a < jim.size(); a ++) {
   jim.get(a).show();
@@ -62,8 +74,18 @@ for ( int a = 0; a < jim.size(); a ++) {
     jim.add(new Asteroid());
     a--;
     Score = Score -3;
+    continue;
   }
-}
+  
+  for ( int s = 0; s < shots.size(); s ++ ) {
+    if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)jim.get(a).getXposition(), (float)jim.get(a).getYposition()) < 30) {
+     shots.remove(s);
+     jim.set(a, new Asteroid());
+     Score += 100;
+     break;
+   }
+  }
+}//end jim def
 
 for ( int i = 0; i < keith.size(); i ++ ) {
   keith.get(i).show();
@@ -74,22 +96,42 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     keith.add(new AsteroidA());
     i--;
     Score = Score - 3;
+    continue;
   }
   
-}
+  for ( int s = 0; s < shots.size(); s ++ ) {
+    if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)keith.get(i).getXposition(), (float)keith.get(i).getYposition()) < 30) {
+     shots.remove(s);
+     keith.set(i, new AsteroidA());
+     Score += 100;
+     break;
+   }
+  }
+  }//end keith def
+
   for ( int i =0; i < ben.size(); i ++) {
  ben.get(i).show();
-  ben.get(i).move();
+  ben.get(i).move();  
   
    if (dist((float)bob.getXposition(), (float)bob.getYposition(), (float)ben.get(i).getXposition(), (float)ben.get(i).getYposition()) < 30) {
     ben.remove(i);
     ben.add(new Asteroid3());
     i--;
     Score = Score - 3;
+    continue;
   }
   
+  for ( int s = 0; s < shots.size(); s ++ ) {
+    if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)ben.get(i).getXposition(), (float)ben.get(i).getYposition()) < 30) {
+     shots.remove(s);
+     ben.set(i, new Asteroid3());
+     Score += 100;
+     break;
+   }
   }
-  for ( int i =0; i < body.size(); i ++) {
+  }//end ben def
+  
+  for ( int i = 0; i < body.size(); i ++) {
  body.get(i).show();
   body.get(i).move();
   
@@ -98,20 +140,46 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     body.add(new Asteroid4());
     i--;
     Score = Score - 3;
+    continue;
   }
+  
+  for ( int s = 0; s < shots.size(); s ++ ) {
+    if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)body.get(i).getXposition(), (float)body.get(i).getYposition()) < 30) {
+     shots.remove(s);
+     body.set(i, new Asteroid4());
+     Score += 100;
+     break;
+   }
   }
+  }//end body def
+  
   for ( int i = 0; i < robin.size(); i ++) {
     robin.get(i).show();
-    robin.get(i).move();
+    robin.get(i).move(); 
     
      if (dist((float)bob.getXposition(), (float)bob.getYposition(), (float)robin.get(i).getXposition(), (float)robin.get(i).getYposition()) < 30) {
     robin.remove(i);
     robin.add(new AsteroidB());
     i--;
     Score = Score - 3;
+    continue;
   }
+  
+  for ( int s = 0; s < shots.size(); s ++ ) {
+    if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)robin.get(i).getXposition(), (float)robin.get(i).getYposition()) < 30) {
+     shots.remove(s);
+     robin.set(i, new AsteroidB());
+     Score += 100;
+     break;
+   }
   }
-    
+  }//end robin def 
+
+for ( int i = 0; i < shots.size(); i ++ ) {
+  shots.get(i).move();
+  shots.get(i).show();
+}
+
 bob.move();
   bob.show();
   
@@ -120,7 +188,7 @@ bob.move();
   fill(0);
   textSize(20);
   text("Your Score   = ", 680, 52);
-  text(Score, 810, 52);
+  text(Score, 805, 52);
   
 }
 
@@ -135,12 +203,12 @@ public void keyPressed() {
  }
  
    if ( key == 'w') {
-    bob.accelerate(2);
-    bob.accelerate(2);
+    bob.accelerate(0.4);
+    bob.accelerate(0.4);
   }
   
   if ( key == 's') {
-    bob.accelerate(-1);
+    bob.accelerate(-0.2);
     bob.accelerate(-1);
     
   }
@@ -153,5 +221,7 @@ public void keyPressed() {
    bob.turn(-5);
   }
   
-  
+  if ( key == ' ' ) {
+    shots.add(new Bullet(bob));
+  }
 }//end key pressed
