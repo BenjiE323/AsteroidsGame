@@ -128,9 +128,6 @@ public double getYposition() { return myCenterY; }
 }
 
 
-
-
-
 class Asteroid3 extends Floater {
   protected double rotSpeed;
   public Asteroid3() {
