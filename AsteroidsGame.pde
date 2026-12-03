@@ -1,5 +1,6 @@
 //your variable declarations here
-int Score = 5;
+int Score = 0;
+int Health = 120;
 Spaceship bob = new Spaceship();
 Star [] night = new Star[1200];
 ArrayList <Asteroid> jim = new ArrayList <Asteroid>();
@@ -16,22 +17,22 @@ public void setup()
   for ( int i=0; i < night.length; i ++ ) {
     night[i] = new Star();
   }
- for ( int a = 0; a < 1; a++ ) {
+ for ( int a = 0; a < 2; a++ ) {
     jim.add(new Asteroid());
 }
- for ( int a = 0; a < 2; a ++ ) {
+ for ( int a = 0; a < 1; a ++ ) {
    goldy.add(new AsteroidGold());
  }
- for ( int i =0; i < 1; i ++ ) {
+ for ( int i =0; i < 2; i ++ ) {
    keith.add(new AsteroidA());
  }
-  for ( int i =0; i < 1; i ++) {
+  for ( int i =0; i < 3; i ++) {
     ben.add(new Asteroid3());
   }
-  for ( int i =0; i < 1; i ++) {
+  for ( int i =0; i < 3; i ++) {
     body.add(new Asteroid4());
   }
-  for ( int i =0; i < 5; i ++ ) {
+  for ( int i =0; i < 6; i ++ ) {
     robin.add(new AsteroidB());
   }
 }
@@ -50,7 +51,8 @@ public void draw()
     goldy.remove(i);
     goldy.add(new AsteroidGold());
     i--;
-    Score += 30;
+    Score += 100;
+    Health += 20;
     continue;
     
  }
@@ -73,7 +75,8 @@ for ( int a = 0; a < jim.size(); a ++) {
     jim.remove(a);
     jim.add(new Asteroid());
     a--;
-    Score = Score -3;
+    Score = Score -20;
+    Health -= 40;
     continue;
   }
   
@@ -81,7 +84,6 @@ for ( int a = 0; a < jim.size(); a ++) {
     if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)jim.get(a).getXposition(), (float)jim.get(a).getYposition()) < 30) {
      shots.remove(s);
      jim.set(a, new Asteroid());
-     Score += 100;
      break;
    }
   }
@@ -95,7 +97,8 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     keith.remove(i);
     keith.add(new AsteroidA());
     i--;
-    Score = Score - 3;
+    Score = Score - 20;
+    Health -= 40;
     continue;
   }
   
@@ -117,7 +120,8 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     ben.remove(i);
     ben.add(new Asteroid3());
     i--;
-    Score = Score - 3;
+    Score = Score - 20;
+    Health -= 40;
     continue;
   }
   
@@ -125,7 +129,6 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)ben.get(i).getXposition(), (float)ben.get(i).getYposition()) < 30) {
      shots.remove(s);
      ben.set(i, new Asteroid3());
-     Score += 100;
      break;
    }
   }
@@ -139,7 +142,8 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     body.remove(i);
     body.add(new Asteroid4());
     i--;
-    Score = Score - 3;
+    Score = Score - 20;
+    Health -= 40;
     continue;
   }
   
@@ -147,7 +151,6 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)body.get(i).getXposition(), (float)body.get(i).getYposition()) < 30) {
      shots.remove(s);
      body.set(i, new Asteroid4());
-     Score += 100;
      break;
    }
   }
@@ -161,7 +164,8 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     robin.remove(i);
     robin.add(new AsteroidB());
     i--;
-    Score = Score - 3;
+    Score = Score - 20;
+    Health -= 40;
     continue;
   }
   
@@ -169,11 +173,13 @@ for ( int i = 0; i < keith.size(); i ++ ) {
     if ( dist((float)shots.get(s).getXposition(), (float)shots.get(s).getYposition(), (float)robin.get(i).getXposition(), (float)robin.get(i).getYposition()) < 30) {
      shots.remove(s);
      robin.set(i, new AsteroidB());
-     Score += 100;
      break;
    }
   }
   }//end robin def 
+
+
+
 
 for ( int i = 0; i < shots.size(); i ++ ) {
   shots.get(i).move();
@@ -184,44 +190,60 @@ bob.move();
   bob.show();
   
   fill(255);
-  rect(550, 30, 390, 30);
+  rect(550, 30, 370, 30);
   fill(0);
   textSize(20);
-  text("Your Score = ", 680, 52);
-  text(Score, 805, 52);
+  text("Your Score  = ", 580, 52);
+  text(Score, 695, 52);
+  text("Health  = ", 770, 52);
+  text(Health, 850, 52);
   
+   if(accelerating){bob.accelerate(.125);}
+  if(turningLeft){bob.turn(-5);}
+  if(turningRight){bob.turn(5);}
+  if(shooting){ shots.add(new Bullet(bob));}
+  if(breaking){bob.accelerate(-.125);}
+  //        
+  
+  if ( Health <= 0 ) {
+    textSize(300);
+    fill(255,0,0);
+    text("GAME OVER", 10, 450);
+  noLoop();
 }
 
+  if ( Score >= 1000 ) {
+    fill(0,255,0);
+    textSize(300);
+    text("YOU WIN", 200, 450);
+  noLoop();
+  }
+
+}//end draw
+
+public boolean accelerating,turningLeft,turningRight, shooting, breaking;
 public void keyPressed() {
-  
-  if ( key == 'h' ) {
-  bob.setXspeed(0);
- bob.setYspeed(0);
-  bob.setXposition((int)(Math.random()*800 + 100));
-    bob.setYposition((int)(Math.random()*800 + 100));
-    bob.setDirection((int)(Math.random()*360));
- }
- 
-   if ( key == 'w') {
-    bob.accelerate(0.4);
-    bob.accelerate(0.4);
+  if (key == 'w' || key == 'W') { accelerating = true; }
+  if (key == 'a' || key == 'A') { turningLeft = true; }
+  if (key == 'd' || key == 'D') { turningRight = true; }
+  if (key == ' '){shooting = true;}
+  if (key == 's' || key == 'S') { breaking = true; }
+  if (key == 'h' || key == 'H') {
+    accelerating = false;
+    turningLeft = false;
+    turningRight = false;
+    bob.myCenterX=(float)Math.random()*width;
+    bob.myCenterY=(float)Math.random()*height;
+    bob.myXspeed = 0;
+    bob.myYspeed = 0;
+    bob.myPointDirection = Math.random()*360;
   }
-  
-  if ( key == 's') {
-    bob.accelerate(-0.2);
-    bob.accelerate(-1);
-    
-  }
-  
-  if ( key == 'a') {
-    bob.turn(5);
-  }
-  
-  if ( key == 'd') {
-   bob.turn(-5);
-  }
-  
-  if ( key == ' ' ) {
-    shots.add(new Bullet(bob));
-  }
-}//end key pressed
+}
+
+public void keyReleased() {
+  if (key == 'w' || key == 'W') { accelerating = false; }
+  if (key == 'a' || key == 'A') { turningLeft = false; }
+  if (key == 'd' || key == 'D') { turningRight = false; }
+  if (key == 's' || key == 'S') { breaking = false; }
+  if (key == ' '){shooting = false;}
+}
