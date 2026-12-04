@@ -194,8 +194,8 @@ bob.move();
   fill(0);
   textSize(20);
   text("Your Score  = ", 580, 52);
-  text(Score, 695, 52);
-  text("Health  = ", 770, 52);
+  text(Score, 705, 52);
+  text("Health  = ", 780, 52);
   text(Health, 850, 52);
   
    if(accelerating){bob.accelerate(.125);}
@@ -206,7 +206,7 @@ bob.move();
   //        
   
   if ( Health <= 0 ) {
-    textSize(300);
+    textSize(280);
     fill(255,0,0);
     text("GAME OVER", 10, 450);
   noLoop();
@@ -215,7 +215,7 @@ bob.move();
   if ( Score >= 1000 ) {
     fill(0,255,0);
     textSize(300);
-    text("YOU WIN", 200, 450);
+    text("YOU WIN", 70, 450);
   noLoop();
   }
 
