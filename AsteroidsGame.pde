@@ -215,7 +215,7 @@ bob.move();
   if ( Score >= 1000 ) {
     fill(0,255,0);
     textSize(300);
-    text("YOU WIN", 75, 450);
+    text("YOU WIN", 78, 450);
   noLoop();
   }
 
