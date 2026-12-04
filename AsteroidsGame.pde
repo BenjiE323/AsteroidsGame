@@ -208,7 +208,7 @@ bob.move();
   if ( Health <= 0 ) {
     textSize(230);
     fill(255,0,0);
-    text("GAME OVER", 10, 450);
+    text("GAME OVER", 25, 450);
   noLoop();
 }
 
