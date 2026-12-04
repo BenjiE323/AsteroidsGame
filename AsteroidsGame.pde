@@ -194,9 +194,9 @@ bob.move();
   fill(0);
   textSize(20);
   text("Your Score  = ", 580, 52);
-  text(Score, 705, 52);
+  text(Score, 710, 52);
   text("Health  = ", 780, 52);
-  text(Health, 850, 52);
+  text(Health, 865, 52);
   
    if(accelerating){bob.accelerate(.125);}
   if(turningLeft){bob.turn(-5);}
@@ -206,7 +206,7 @@ bob.move();
   //        
   
   if ( Health <= 0 ) {
-    textSize(280);
+    textSize(250);
     fill(255,0,0);
     text("GAME OVER", 10, 450);
   noLoop();
